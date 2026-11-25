@@ -231,14 +231,15 @@ main {
 }
 
 section {
+  --band: var(--black);
   --tile: var(--alt);
   padding: var(--section-pad) var(--gutter);
-  background: var(--black);
+  background: var(--band);
 }
 
 section:nth-of-type(odd) {
+  --band: var(--alt);
   --tile: var(--black);
-  background: var(--alt);
 }
 
 .section-head {
@@ -508,6 +509,38 @@ figcaption {
   font-weight: 600;
 }
 
+/* Interactive prototype: the Figma embed sits in a phone-sized tile.
+   It is kept narrow on purpose, so there is always page on either side
+   to scroll with while the pointer is not over the prototype. */
+
+.proto-embed {
+  width: min(100%, 30rem);
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+  background: #000000;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.proto-embed iframe {
+  display: block;
+  width: 100%;
+  height: clamp(34rem, 84vh, 56rem);
+  border: 0;
+}
+
+.proto-note {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.proto-note a::after {
+  content: " \203A";
+}
+
 /* Log: a branching line with node dots, echoing the Pathways screen */
 
 .timeline {
@@ -549,7 +582,7 @@ figcaption {
   height: 14px;
   border: 2px solid var(--text);
   border-radius: 50%;
-  background: var(--black);
+  background: var(--band);
   box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1);
 }
 
@@ -753,7 +786,7 @@ figcaption {
   }
   80%,
   100% {
-    max-width: 42rem;
+    max-width: 48rem;
   }
 }
 
@@ -866,7 +899,8 @@ figcaption {
     .lead,
     .sub-head,
     .source-grid,
-    .carousel-dots {
+    .carousel-dots,
+    .proto-note {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 260px;
@@ -875,6 +909,7 @@ figcaption {
     /* Columns, tiles and images follow, staggered across each row */
     .fact,
     .outcomes li,
+    .proto-embed,
     figure,
     .next-list li,
     .links div {
@@ -932,14 +967,19 @@ figcaption {
       animation-range: 150px 380px;
     }
 
-    .nav-list li:nth-child(2),
+    .nav-list li:nth-child(3),
     .nav-list li:nth-child(5) {
-      animation-range: 162px 392px;
+      animation-range: 160px 390px;
+    }
+
+    .nav-list li:nth-child(2),
+    .nav-list li:nth-child(6) {
+      animation-range: 170px 400px;
     }
 
     .nav-list li:nth-child(1),
-    .nav-list li:nth-child(6) {
-      animation-range: 174px 404px;
+    .nav-list li:nth-child(7) {
+      animation-range: 180px 410px;
     }
 
     /* Keyboard users always get the whole island as soon as focus lands in it */
