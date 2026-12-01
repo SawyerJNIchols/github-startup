@@ -222,6 +222,45 @@ a:focus-visible {
   border-radius: 999px;
 }
 
+/* Animation start states. script.js adds .js to the page and animates
+   each of these in, adding .is-shown as it starts. Without JavaScript none
+   of this applies, so the page is static and everything is visible. */
+
+.js .island:not(.is-in) {
+  translate: -50% 210%;
+  opacity: 0;
+}
+
+.js :is(
+    .site-header > *,
+    .section-head,
+    .lead,
+    .sub-head,
+    .source-grid,
+    .carousel-dots,
+    .proto-note,
+    .fact,
+    .outcomes li,
+    .proto-embed,
+    .gallery figure,
+    .next-list li,
+    .links div
+  ):not(.is-shown) {
+  opacity: 0;
+}
+
+.js .timeline li:not(.is-shown) > * {
+  opacity: 0;
+}
+
+.js .timeline li:not(.is-shown)::before {
+  scale: 0;
+}
+
+.js .timeline li:not(.is-shown)::after {
+  scale: 1 0;
+}
+
 /* Sections: full-width bands that alternate black and dark grey.
    Tiles inside a band take the other colour. */
 
@@ -696,362 +735,6 @@ figcaption {
   border-top: 1px solid var(--hairline);
   color: var(--muted);
   font-size: 0.75rem;
-}
-
-/* Motion. Everything above is the finished, visible state. The rules below
-   only run where the visitor has not asked for reduced motion and, for the
-   scroll-linked ones, where the browser supports scroll-driven animation,
-   so nothing is ever left hidden. */
-
-/* Aurora: a steady turn, plus a drift and a pulse layered on top */
-@keyframes aurora-spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
-@keyframes aurora-drift-a {
-  from {
-    translate: -8% -5%;
-    scale: 0.9;
-  }
-  to {
-    translate: 9% 6%;
-    scale: 1.3;
-  }
-}
-
-@keyframes aurora-drift-b {
-  from {
-    translate: 7% -6%;
-    scale: 1.25;
-  }
-  to {
-    translate: -9% 5%;
-    scale: 0.88;
-  }
-}
-
-@keyframes aurora-pulse {
-  from {
-    opacity: 0.6;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 3rem;
-  }
-}
-
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    translate: 0 2.5rem;
-    scale: 0.94;
-  }
-}
-
-/* Island, part 1: a droplet shoots up from below the screen, stretched
-   tall, lands with a squash, then stretches wide as it opens and settles. */
-@keyframes island-rise {
-  0% {
-    translate: -50% 210%;
-    scale: 0.5 0.5;
-  }
-  22% {
-    translate: -50% -24%;
-    scale: 0.88 1.16;
-  }
-  36% {
-    translate: -50% 5%;
-    scale: 1.12 0.88;
-  }
-  48% {
-    translate: -50% 0;
-    scale: 1 1;
-  }
-  74% {
-    translate: -50% 0;
-    scale: 1.04 0.95;
-  }
-  88% {
-    translate: -50% 0;
-    scale: 0.988 1.016;
-  }
-  100% {
-    translate: -50% 0;
-    scale: 1 1;
-  }
-}
-
-/* Island, part 2: the pill opens from a round droplet to its full width */
-@keyframes island-open {
-  0%,
-  40% {
-    max-width: 3.35rem;
-  }
-  80%,
-  100% {
-    max-width: 48rem;
-  }
-}
-
-/* Island, part 3: the labels come into focus once the pill has opened */
-@keyframes island-labels {
-  0%,
-  54% {
-    opacity: 0;
-    filter: blur(8px);
-    scale: 0.8;
-  }
-  90%,
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    scale: 1;
-  }
-}
-
-/* Carousel: a card is dim and slightly small at either edge of the row
-   and full strength while it is properly in view */
-@keyframes card-focus {
-  0%,
-  100% {
-    opacity: 0.3;
-    scale: 0.94;
-  }
-  22%,
-  78% {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-/* Carousel: a dot stretches and brightens while its card is in view */
-@keyframes dot-on {
-  0%,
-  100% {
-    width: 0.5rem;
-    background: rgba(255, 255, 255, 0.4);
-  }
-  14%,
-  86% {
-    width: 1.5rem;
-    background: #f5f5f7;
-  }
-}
-
-@keyframes draw-line {
-  from {
-    scale: 1 0;
-  }
-}
-
-@keyframes dot-pop {
-  0% {
-    scale: 0;
-  }
-  70% {
-    scale: 1.35;
-  }
-  100% {
-    scale: 1;
-  }
-}
-
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    translate: 2.5rem 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* The aurora drifts continuously; with reduced motion it stays still */
-  .aurora::before {
-    animation:
-      aurora-spin 16s linear infinite,
-      aurora-drift-a 6s ease-in-out infinite alternate,
-      aurora-pulse 5s ease-in-out infinite alternate;
-  }
-
-  .aurora::after {
-    animation:
-      aurora-spin 22s linear infinite reverse,
-      aurora-drift-b 8s ease-in-out infinite alternate,
-      aurora-pulse 7s ease-in-out infinite alternate;
-  }
-
-  /* Hero text eases in once when the page loads */
-  .site-header > * {
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .site-header > :nth-child(2) {
-    animation-delay: 0.08s;
-  }
-
-  .site-header > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-
-  .site-header > :nth-child(4) {
-    animation-delay: 0.24s;
-  }
-
-  @supports (animation-timeline: view()) {
-    /* Headlines and lead copy rise into place as they enter the screen */
-    .section-head,
-    .lead,
-    .sub-head,
-    .source-grid,
-    .carousel-dots,
-    .proto-note {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 260px;
-    }
-
-    /* Columns, tiles and images follow, staggered across each row */
-    .fact,
-    .outcomes li,
-    .proto-embed,
-    figure,
-    .next-list li,
-    .links div {
-      animation: pop-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 260px;
-    }
-
-    .fact:nth-child(4n + 2),
-    .outcomes li:nth-child(3n + 2),
-    figure:nth-child(4n + 2),
-    .next-list li:nth-child(3n + 2),
-    .links div:nth-child(4n + 2) {
-      animation-range: entry 60px entry 320px;
-    }
-
-    .fact:nth-child(4n + 3),
-    .outcomes li:nth-child(3n),
-    figure:nth-child(4n + 3),
-    .next-list li:nth-child(3n),
-    .links div:nth-child(4n + 3) {
-      animation-range: entry 120px entry 380px;
-    }
-
-    .fact:nth-child(4n),
-    .links div:nth-child(4n) {
-      animation-range: entry 180px entry 440px;
-    }
-
-    /* Carousel cards fade and grow as they slide into the row */
-    .source {
-      animation: card-focus linear both;
-      animation-timeline: view(inline);
-    }
-
-    /* Island: hidden below the screen at the top of the page. Across a
-       short stretch of scrolling it rises as a droplet, opens into the pill
-       and brings its labels into focus, and reverses when you scroll back. */
-    .island {
-      animation: island-rise linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 150px 380px;
-    }
-
-    .nav-list {
-      animation: island-open linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 150px 380px;
-    }
-
-    /* Labels appear from the middle outwards */
-    .nav-list li {
-      animation: island-labels linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 150px 380px;
-    }
-
-    .nav-list li:nth-child(3),
-    .nav-list li:nth-child(5) {
-      animation-range: 160px 390px;
-    }
-
-    .nav-list li:nth-child(2),
-    .nav-list li:nth-child(6) {
-      animation-range: 170px 400px;
-    }
-
-    .nav-list li:nth-child(1),
-    .nav-list li:nth-child(7) {
-      animation-range: 180px 410px;
-    }
-
-    /* Keyboard users always get the whole island as soon as focus lands in it */
-    .island:focus-within,
-    .island:focus-within .nav-list,
-    .island:focus-within .nav-list li {
-      animation: none;
-    }
-
-    /* Log: the line descends and each entry appears as you scroll to it */
-    .timeline li {
-      view-timeline-name: --entry;
-      view-timeline-axis: block;
-      view-timeline-inset: 0% 18%;
-    }
-
-    .timeline li::after {
-      animation: draw-line linear both;
-      animation-timeline: --entry;
-      animation-range: entry 0% entry 100%;
-    }
-
-    .timeline li::before {
-      animation: dot-pop linear both;
-      animation-timeline: --entry;
-      animation-range: entry 0% entry 70px;
-    }
-
-    .timeline li > * {
-      animation: slide-in linear both;
-      animation-timeline: --entry;
-      animation-range: entry 0% entry 160px;
-    }
-  }
-}
-
-/* Each card publishes how far it is across the row, and its dot reads that.
-   Browsers that cannot share a timeline this way just show plain dots. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (timeline-scope: --a) and (animation-timeline: view()) {
-    .sources {
-      timeline-scope: --source-1, --source-2, --source-3, --source-4, --source-5;
-    }
-
-    #source-1 { view-timeline: --source-1 inline; }
-    #source-2 { view-timeline: --source-2 inline; }
-    #source-3 { view-timeline: --source-3 inline; }
-    #source-4 { view-timeline: --source-4 inline; }
-    #source-5 { view-timeline: --source-5 inline; }
-
-    .carousel-dots a::before {
-      animation: dot-on linear both;
-      animation-range: entry 45% exit 55%;
-    }
-
-    .carousel-dots a:nth-child(1)::before { animation-timeline: --source-1; }
-    .carousel-dots a:nth-child(2)::before { animation-timeline: --source-2; }
-    .carousel-dots a:nth-child(3)::before { animation-timeline: --source-3; }
-    .carousel-dots a:nth-child(4)::before { animation-timeline: --source-4; }
-    .carousel-dots a:nth-child(5)::before { animation-timeline: --source-5; }
-  }
 }
 
 @media (max-width: 760px) {
