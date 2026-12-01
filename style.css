@@ -472,8 +472,14 @@ figure {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
+}
+
+@media (max-width: 1100px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 figure {
@@ -496,10 +502,15 @@ figure.wide {
   grid-column: 1 / -1;
 }
 
+/* The full frames sheet is taller than it is wide, so keep it from
+   filling the whole screen height */
+figure.wide.sheet img {
+  max-width: 56rem;
+}
+
 figure.wide img {
   max-width: none;
   border-radius: 14px;
-  background: #ffffff;
 }
 
 figcaption {
@@ -920,7 +931,7 @@ figcaption {
 
     .fact:nth-child(4n + 2),
     .outcomes li:nth-child(3n + 2),
-    figure:nth-child(3n + 2),
+    figure:nth-child(4n + 2),
     .next-list li:nth-child(3n + 2),
     .links div:nth-child(4n + 2) {
       animation-range: entry 60px entry 320px;
@@ -928,7 +939,7 @@ figcaption {
 
     .fact:nth-child(4n + 3),
     .outcomes li:nth-child(3n),
-    figure:nth-child(3n),
+    figure:nth-child(4n + 3),
     .next-list li:nth-child(3n),
     .links div:nth-child(4n + 3) {
       animation-range: entry 120px entry 380px;
