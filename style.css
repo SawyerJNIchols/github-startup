@@ -559,12 +559,12 @@ figcaption {
   font-weight: 600;
 }
 
-/* Interactive prototype: the Figma embed sits in a phone-sized tile.
-   It is kept narrow on purpose, so there is always page on either side
-   to scroll with while the pointer is not over the prototype. */
+/* Interactive prototype: the Figma embed sits in a tile the size of an
+   iPhone Pro Max screen (440 x 956 points), matching the Figma frames.
+   On narrower screens it shrinks and keeps the same proportions. */
 
 .proto-embed {
-  width: min(100%, 30rem);
+  width: min(100%, 27.5rem);
   margin-left: auto;
   margin-right: auto;
   overflow: hidden;
@@ -576,7 +576,8 @@ figcaption {
 .proto-embed iframe {
   display: block;
   width: 100%;
-  height: clamp(34rem, 84vh, 56rem);
+  height: auto;
+  aspect-ratio: 440 / 956;
   border: 0;
 }
 
